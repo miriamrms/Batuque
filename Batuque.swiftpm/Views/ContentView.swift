@@ -8,16 +8,11 @@ struct ContentView: View {
     
     let soundPlayer = SoundPlayer()
     
-    var gameScene: PathGame {
-        let scene = PathGame()
-        scene.scaleMode = .fill
-        return scene
-    }
     
     var body: some View {
         VStack {
             
-            HomeView()
+            PaintGameView()
 
 //soundPlayer.playSound(name: "successSound", type: "mp3")
 

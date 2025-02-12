@@ -20,7 +20,9 @@ struct HomeView: View {
             VStack(spacing: 56){
                 
                 NavigationLink{
-                    
+                    CabocloView()
+                        .ignoresSafeArea(.all)
+                        
                 } label: {
                     ZStack{
                         Color(.green2)
@@ -38,7 +40,6 @@ struct HomeView: View {
                         RoundedRectangle(cornerRadius: 20)
                             .stroke(.white, lineWidth: 6)
                     }
-                    
                 }
                 
                 NavigationLink{

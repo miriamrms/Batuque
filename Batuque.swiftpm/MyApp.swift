@@ -1,4 +1,5 @@
 import SwiftUI
+import SpriteKit
 
 @main
 struct MyApp: App {
