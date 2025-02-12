@@ -1,0 +1,72 @@
+//
+//  SwiftUIView.swift
+//  Batuque
+//
+//  Created by Miriam Mendes on 10/02/25.
+//
+
+import SwiftUI
+
+struct HomeView: View {
+    var body: some View {
+        ZStack(alignment: .trailing){
+            Color(.blue2)
+                .ignoresSafeArea()
+            Image("homeBg")
+                .resizable()
+                .scaledToFill()
+                .padding(28)
+            
+            VStack(spacing: 56){
+                
+                NavigationLink{
+                    CabocloView()
+                        .ignoresSafeArea(.all)
+                        
+                } label: {
+                    ZStack{
+                        Color(.green2)
+                        HStack(spacing: 16){
+                            Text("Play")
+                            Image(systemName: "play.fill")
+                        }
+                        .foregroundStyle(Color.white)
+                        .font(.system(size: 36, weight: .semibold, design: .rounded))
+                        
+                    }
+                    .frame(width: 296, height:  100)
+                    .clipShape(.rect(cornerRadius: 10))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(.white, lineWidth: 6)
+                    }
+                }
+                
+                NavigationLink{
+                    CreditsView()
+                } label: {
+                    ZStack{
+                        Color(.creditsButton)
+                        Text("Credits")
+                        .foregroundStyle(Color.white)
+                        .font(.system(size: 36, weight: .semibold, design: .rounded))
+                        
+                    }
+                    .frame(width: 296, height:  100)
+                    .clipShape(.rect(cornerRadius: 10))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 20)
+                            .stroke(.white, lineWidth: 6)
+                    }
+                    
+                }
+            }
+            .padding(.trailing, 85)
+        }
+        
+    }
+}
+
+#Preview {
+    HomeView()
+}
