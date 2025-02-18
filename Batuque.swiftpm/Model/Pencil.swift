@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum Colors: String, CaseIterable, Codable{
+enum PenColors: String, CaseIterable, Codable{
     case bluePen = "bluePen"
     case redPen = "redPen"
     case yellowPen = "yellowPen"
@@ -17,15 +17,30 @@ enum Colors: String, CaseIterable, Codable{
     var colorCode: Color{
         switch self{
         case .bluePen:
-            return Color(.blue1)
+            return Color.colors.blue1
         case .redPen:
-            return Color(.red1)
+            return Color.colors.red1
         case .yellowPen:
-            return Color(.yellow1)
+            return Color.colors.yellow1
         case .greenPen:
-            return Color(.green1)
+            return Color.colors.green1
         case .eraser:
             return Color.white
+        }
+    }
+    
+    var colorStroke: Color{
+        switch self{
+        case .bluePen:
+            return Color.colors.blue3
+        case .redPen:
+            return Color.colors.red3
+        case .yellowPen:
+            return Color.colors.orange1
+        case .greenPen:
+            return Color.colors.green3
+        case .eraser:
+            return Color.colors.blue1
         }
     }
     
@@ -33,11 +48,5 @@ enum Colors: String, CaseIterable, Codable{
         return self.rawValue
     }
     
-    var offsetSelected: CGFloat {
-        return 5
-    }
-    var offset: CGFloat {
-        return 50
-    }
     
 }

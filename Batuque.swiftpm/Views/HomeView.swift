@@ -10,7 +10,7 @@ import SwiftUI
 struct HomeView: View {
     var body: some View {
         ZStack(alignment: .trailing){
-            Color(.blue2)
+            Color.colors.blue2
                 .ignoresSafeArea()
             Image("homeBg")
                 .resizable()
@@ -25,7 +25,7 @@ struct HomeView: View {
                         
                 } label: {
                     ZStack{
-                        Color(.green2)
+                        Color.colors.green2
                         HStack(spacing: 16){
                             Text("Play")
                             Image(systemName: "play.fill")
@@ -46,7 +46,7 @@ struct HomeView: View {
                     CreditsView()
                 } label: {
                     ZStack{
-                        Color(.creditsButton)
+                        Color.colors.creditsButton
                         Text("Credits")
                         .foregroundStyle(Color.white)
                         .font(.system(size: 36, weight: .semibold, design: .rounded))

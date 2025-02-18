@@ -9,14 +9,19 @@ import SwiftUI
 
 struct PaintGameView: View {
     
+    let soundPlayer = SoundPlayer()
+    
     @StateObject private var gameController = GameController.shared
+    @State var nextViewActivated: Bool = false
+    @State var showPaintIntroduction: Bool = true
+    @State var image: UIImage?
     
     var body: some View {
         ZStack{
-            Color(.blue2)
+            Color.colors.blue2
                 .ignoresSafeArea()
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color(.blue5))
+                .fill(Color.colors.blue5)
                 .padding(28)
             HStack{
                 VStack{
@@ -58,6 +63,22 @@ struct PaintGameView: View {
                         Rectangle()
                             .stroke(Color(.blue1), lineWidth: 4)
                     }
+                    .onChange(of: gameController.lines) { oldValue, newValue in
+                        let renderer = ImageRenderer(content: imageRender(lines: gameController.lines))
+                        renderer.scale = UIScreen.main.scale
+                        gameController.image = renderer.uiImage
+                    }
+                    .onAppear(){
+                        if gameController.firstPlay{
+                            let renderer = ImageRenderer(content: imageRender(lines: gameController.lines))
+                            renderer.scale = UIScreen.main.scale
+                            gameController.image = renderer.uiImage
+                        }
+                        gameController.firstPlay = false
+                        
+                    }
+
+                    Spacer()
                     ZStack(){
                         RoundedRectangle(cornerRadius: 20)
                             .stroke(Color(.blue4), style: StrokeStyle(lineWidth: 4, dash: [6]))
@@ -77,23 +98,56 @@ struct PaintGameView: View {
                 .padding(.leading, 58)
                 Spacer()
                 VStack{
-//                    ZStack{
-//                        Color(.white)
-//                        Image("paintCompleted")
-//                            .resizable()
-//                            .scaledToFit()
-//                    }
-//                    .overlay {
-//                        Rectangle()
-//                            .stroke(Color(.blue1), lineWidth: 4)
-//                    }
-                    VStack{
-                        
+                    ZStack{
+                        Color(.white)
+                        Image("paintCompleted")
+                            .resizable()
+                            .scaledToFit()
                     }
-                    HStack{
-                        
+                    .frame(maxWidth: 253, maxHeight: 190)
+                    .overlay {
+                        Rectangle()
+                            .stroke(Color(.blue1), lineWidth: 4)
                     }
-                    HStack{
+                    Spacer()
+                    
+                    VStack(spacing: 0){
+                        ForEach(PenColors.allCases, id: \.self){ color in
+                            Button {
+                                gameController.colorSelected = color
+                                gameController.currLine = Line(color: gameController.colorSelected.colorCode, lineWidth: gameController.sizeSelected)
+                            } label: {
+                                Image(color.imageName)
+                            }
+                            .padding(.leading, (color == gameController.colorSelected) ? 120 : 200)
+                            
+                        }
+                    }
+                    .frame(maxWidth: 253, maxHeight: 300)
+                    .frame(maxWidth: 253, maxHeight: 300)
+                    .background(Color.white)
+                    .border(Color(.blue1), width: 4)
+                    .mask {
+                        Rectangle()
+                            .frame(maxWidth: 253, maxHeight: 300)
+                    }
+                    Spacer()
+                    HStack(spacing: 48){
+                        ForEach(2...4, id: \.self){ size in
+                            Button {
+                                gameController.sizeSelected = (Double(size * 10))
+                                gameController.currLine = Line(color: gameController.colorSelected.colorCode, lineWidth: gameController.sizeSelected)
+                            } label: {
+                                Circle()
+                                    .stroke(Color(gameController.colorSelected.colorStroke), lineWidth: (gameController.sizeSelected == Double(size * 10)) ? 8 : 0)
+                                    .fill(gameController.colorSelected.colorCode)
+                                    .frame(width: Double(size * 10))
+                            }
+                        }
+
+                    }
+                    Spacer()
+                    HStack(spacing: 54){
                         
                         Button {
                             gameController.lines.removeAll()
@@ -113,7 +167,8 @@ struct PaintGameView: View {
                         }
                         
                         Button {
-                            
+                            soundPlayer.playSound(name: "successSound", type: "mp3")
+                            nextViewActivated = true
                         } label: {
                             ZStack{
                                 Color(.green2)
@@ -129,16 +184,48 @@ struct PaintGameView: View {
                             }
                         }
 
-                        
-                        
                     }
                     .foregroundStyle(Color.white)
                     .font(.system(size: 36, weight: .semibold, design: .rounded))
                 }
+                .padding(.trailing, 58)
+            }
+            .padding(.top, 76)
+            .padding(.bottom, 60)
+        }
+        .overlay{
+            if showPaintIntroduction{
+                PaintIntoductionView(showPaintIntroduction: $showPaintIntroduction)
             }
         }
         .ignoresSafeArea()
+        .navigationDestination(isPresented: $nextViewActivated) {
+            PathGameView()
+        }
     }
+}
+
+func imageRender(lines: [Line]) -> some View {
+    Canvas{ context, size in
+        for line in lines {
+            var path = Path()
+            path.addLines(line.points)
+            context.stroke(path,
+                           with: .color(line.color),
+                           style: StrokeStyle(lineWidth: line.lineWidth, lineCap: .round, lineJoin: .round))
+        }
+    }
+    .frame(width: 795, height: 530)
+    .mask(
+        Image("paintMask")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+    )
+    .background(
+        Image("paintBg")
+            .resizable()
+            .aspectRatio(contentMode: .fit)
+    )
 }
 
 #Preview {

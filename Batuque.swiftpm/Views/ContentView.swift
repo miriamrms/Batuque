@@ -8,13 +8,9 @@ struct ContentView: View {
     
     let soundPlayer = SoundPlayer()
     
-    
     var body: some View {
         VStack {
-            
-            PaintGameView()
-
-//soundPlayer.playSound(name: "successSound", type: "mp3")
+            HomeView()
 
         }
     }

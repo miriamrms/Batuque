@@ -6,17 +6,39 @@
 //
 
 import SwiftUI
+import SpriteKit
 
 struct PathGameView: View {
     
+    @StateObject private var gameController = GameController.shared
+    
+    @State var showPathIntroduction: Bool = true
+    
     var gameScene: PathGame {
-        let scene = PathGame()
-        scene.scaleMode = .fill
+        guard let scene = PathGame(fileNamed: "PathGame") else{
+            fatalError("Could not load scene 'GameScene' from .sks file.")
+        }
         return scene
     }
     
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack{
+            SpriteView(scene: gameScene)
+                .ignoresSafeArea()
+        }
+        .ignoresSafeArea()
+        .overlay {
+            if showPathIntroduction {
+                PathIntroductionView(showPathIntroduction: $showPathIntroduction)
+            }
+        }
+        .navigationDestination(isPresented: $gameController.pathCompleted) {
+            withAnimation {
+                InstrumentsGameView()
+            }
+        }
+        
     }
 }
 
