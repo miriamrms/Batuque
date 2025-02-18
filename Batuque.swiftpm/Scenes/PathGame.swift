@@ -140,6 +140,7 @@ class PathGame: SKScene {
             print("continue")
         }
         else{
+            soundPlayer.playSound(name: "error", type: "mp3")
             for pathNode in pathNodes {
                 pathNode.removeFromParent()
             }

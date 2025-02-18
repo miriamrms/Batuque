@@ -2,17 +2,17 @@
 //  SwiftUIView.swift
 //  Batuque
 //
-//  Created by Miriam Mendes on 14/02/25.
+//  Created by Miriam Mendes on 17/02/25.
 //
 
 import SwiftUI
 
-struct SwiftUIView: View {
+struct EndView: View {
     var body: some View {
         Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
     }
 }
 
 #Preview {
-    SwiftUIView()
+    EndView()
 }

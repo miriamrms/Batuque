@@ -9,7 +9,11 @@ import SwiftUI
 
 struct InstrumentsGameView: View {
     
-    @State var instruments: [Instruments] = [.bumbo,.tarol,.ganza,.gongue,.trompete]
+    let soundPlayer = SoundPlayer()
+    
+    @State var nextViewActivated: Bool = false
+    
+    @State var instruments: [Instruments] = [.tarol,.bumbo,.gongue,.ganza,.trompete]
     @State var instrumentsDropped: [Instruments] = []
     
     @State var showInstrumentsIntroduction: Bool = true
@@ -30,16 +34,18 @@ struct InstrumentsGameView: View {
                         .padding(12)
                     VStack(spacing: 32){
                         ForEach(Instruments.allCases, id: \.self){ instrument in
-                            VStack{
-                                Image(instrument.instrumentsImage)
-                                    .draggable(instrument.instrumentsImage){
-                                        Image(instrument.instrumentsImage)
-                                            .opacity(0.5)
-                                    }
+                            if !instrumentsDropped.contains(instrument){
+                                VStack{
+                                    Image(instrument.instrumentsImage)
+                                        .draggable(instrument.rawValue){
+                                            Image(instrument.instrumentsImage)
+                                                .opacity(0.5)
+                                        }
+                                }
+                                .background(Color.white)
+                                .frame(maxWidth: 100, maxHeight: 100)
+                                .cornerRadius(20)
                             }
-                            .background(Color.white)
-                            .frame(maxWidth: 100, maxHeight: 100)
-                            .cornerRadius(20)
                             
                         }
                     }
@@ -49,6 +55,34 @@ struct InstrumentsGameView: View {
                 .background(Color.colors.blue2)
                 .cornerRadius(20)
                 .padding(60)
+                
+                HStack(spacing: 20){
+                    ForEach(instruments, id: \.self){ instrument in
+                        Image(instrumentsDropped.contains(instrument) ? instrument.droppedImage : instrument.imagePlaceholder)
+                            .offset(y: instrument.instrumentOffset)
+                            .dropDestination(for: String.self){ items, location in
+                                if items.first == instrument.rawValue{
+                                    instrumentsDropped.append(instrument)
+                                    print(instrument.rawValue)
+                                    soundPlayer.playSound(name: instrument.soundName, type: "mp3")
+                                    if instrumentsDropped.count == 5 {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 1){
+                                            withAnimation {
+                                                nextViewActivated = true
+                                            }
+                                        }
+                                    }
+                                    return true
+                                }
+                                else{
+                                    soundPlayer.playSound(name: "error", type: "mp3")
+                                    return false
+                                }
+                            }
+                        
+                    }
+                }
+                
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -57,6 +91,9 @@ struct InstrumentsGameView: View {
             if showInstrumentsIntroduction{
                 InstrumentsInstroductionView(showInstrumentsIntroduction: $showInstrumentsIntroduction)
             }
+        }
+        .navigationDestination(isPresented: $nextViewActivated) {
+            EndView()
         }
     }
 }
