@@ -14,6 +14,7 @@ struct PaintGameView: View {
     @StateObject private var gameController = GameController.shared
     @State var nextViewActivated: Bool = false
     @State var showPaintIntroduction: Bool = true
+    @State var showImageReference: Bool = false
     @State var image: UIImage?
     
     var body: some View {
@@ -100,9 +101,14 @@ struct PaintGameView: View {
                 VStack{
                     ZStack{
                         Color(.white)
-                        Image("paintCompleted")
-                            .resizable()
-                            .scaledToFit()
+                        Button {
+                            showImageReference = true
+                        } label: {
+                            Image("paintCompleted")
+                                .resizable()
+                                .scaledToFit()
+                        }
+
                     }
                     .frame(maxWidth: 253, maxHeight: 190)
                     .overlay {
@@ -144,7 +150,6 @@ struct PaintGameView: View {
                                     .frame(width: Double(size * 10))
                             }
                         }
-
                     }
                     Spacer()
                     HStack(spacing: 54){
@@ -197,10 +202,14 @@ struct PaintGameView: View {
             if showPaintIntroduction{
                 PaintIntoductionView(showPaintIntroduction: $showPaintIntroduction)
             }
+            if showImageReference{
+                referenceImage
+            }
         }
         .ignoresSafeArea()
         .navigationDestination(isPresented: $nextViewActivated) {
             PathGameView()
+                .navigationBarBackButtonHidden(true)
         }
     }
 }
@@ -226,6 +235,30 @@ func imageRender(lines: [Line]) -> some View {
             .resizable()
             .aspectRatio(contentMode: .fit)
     )
+}
+
+extension PaintGameView{
+    private var referenceImage: some View{
+        ZStack{
+            Color.colors.blue3
+                .opacity(0.9)
+                .ignoresSafeArea()
+            ZStack{
+                Color(.white)
+                Image("paintCompleted")
+                    .resizable()
+                    .scaledToFit()
+            }
+            .frame(maxWidth: 795, maxHeight: 530)
+            .overlay {
+                Rectangle()
+                    .stroke(Color(.blue1), lineWidth: 4)
+            }
+        }
+        .onTapGesture {
+            showImageReference = false
+        }
+    }
 }
 
 #Preview {

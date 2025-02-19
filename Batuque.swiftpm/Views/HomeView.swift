@@ -22,6 +22,7 @@ struct HomeView: View {
                 NavigationLink{
                     CabocloView()
                         .ignoresSafeArea(.all)
+                        .navigationBarBackButtonHidden(true)
                         
                 } label: {
                     ZStack{
@@ -44,6 +45,7 @@ struct HomeView: View {
                 
                 NavigationLink{
                     CreditsView()
+                        .navigationBarBackButtonHidden(true)
                 } label: {
                     ZStack{
                         Color.colors.creditsButton
@@ -60,6 +62,7 @@ struct HomeView: View {
                     }
                     
                 }
+                
             }
             .padding(.trailing, 85)
         }

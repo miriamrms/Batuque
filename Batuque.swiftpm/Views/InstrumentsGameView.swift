@@ -94,6 +94,7 @@ struct InstrumentsGameView: View {
         }
         .navigationDestination(isPresented: $nextViewActivated) {
             EndView()
+                .navigationBarBackButtonHidden(true)
         }
     }
 }

@@ -111,7 +111,7 @@ class PathGame: SKScene {
             }
         }
         
-        for num in 1...8{
+        for num in 1...10{
             if let node = childNode(withName: "sketch\(num)"){
                 sketchNode.append(node)
             }
