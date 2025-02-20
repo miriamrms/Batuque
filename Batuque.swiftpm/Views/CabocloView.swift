@@ -59,6 +59,7 @@ struct CabocloView: View {
             .cornerRadius(20)
             .navigationDestination(isPresented: $nextViewActivated) {
                 PaintGameView()
+                    .navigationBarBackButtonHidden(true)
             }
             .padding(57)
             

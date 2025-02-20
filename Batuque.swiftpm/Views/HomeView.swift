@@ -22,6 +22,7 @@ struct HomeView: View {
                 NavigationLink{
                     CabocloView()
                         .ignoresSafeArea(.all)
+                        .navigationBarBackButtonHidden(true)
                         
                 } label: {
                     ZStack{
@@ -37,13 +38,14 @@ struct HomeView: View {
                     .frame(width: 296, height:  100)
                     .clipShape(.rect(cornerRadius: 10))
                     .overlay {
-                        RoundedRectangle(cornerRadius: 20)
+                        RoundedRectangle(cornerRadius: 10)
                             .stroke(.white, lineWidth: 6)
                     }
                 }
                 
                 NavigationLink{
                     CreditsView()
+                        .navigationBarBackButtonHidden(true)
                 } label: {
                     ZStack{
                         Color.colors.creditsButton
@@ -55,11 +57,12 @@ struct HomeView: View {
                     .frame(width: 296, height:  100)
                     .clipShape(.rect(cornerRadius: 10))
                     .overlay {
-                        RoundedRectangle(cornerRadius: 20)
+                        RoundedRectangle(cornerRadius: 10)
                             .stroke(.white, lineWidth: 6)
                     }
                     
                 }
+                
             }
             .padding(.trailing, 85)
         }

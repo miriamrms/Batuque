@@ -20,7 +20,7 @@ class GameController: ObservableObject{
     static var shared = GameController()
     
     //PaintGame
-    @Published var currLine = Line(color: PenColors.eraser.colorCode, lineWidth: 30.0)
+    @Published var currLine = Line(color: PenColors.bluePen.colorCode, lineWidth: 30.0)
     @Published var lines: [Line] = []
     @Published var colorSelected: PenColors = .bluePen
     @Published var sizeSelected: Double = 30.0
@@ -33,6 +33,18 @@ class GameController: ObservableObject{
     @Published var resetPathGame: Bool = false
     
     func resetGame(){
+        
+        currLine = Line(color: PenColors.bluePen.colorCode, lineWidth: 30.0)
+        lines.removeAll()
+        colorSelected = .bluePen
+        sizeSelected = 30.0
+        
+        firstPlay = true
+        
+        image = nil
+        
+        pathCompleted = false
+        resetPathGame = false
         
     }
 }

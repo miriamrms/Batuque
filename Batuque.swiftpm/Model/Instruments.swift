@@ -14,7 +14,7 @@ enum Instruments: String, CaseIterable, Codable{
     case tarol = "Tarol"
     case ganza = "Ganzá"
     case gongue = "Gonguê"
-    case trompete = "Trompete"
+    case trompete = "Trumpet (Trompete)"
     
     var instrumentsImage: String{
         switch self{
@@ -64,11 +64,11 @@ enum Instruments: String, CaseIterable, Codable{
     var instrumentOffset: CGFloat {
         switch self {
         case .bumbo:
-            return -100
+            return -80
         case .tarol:
             return 200
         case .ganza:
-            return -200
+            return -70
         case .gongue:
             return 200
         case .trompete:
@@ -79,16 +79,17 @@ enum Instruments: String, CaseIterable, Codable{
     var soundName: String{
         switch self{
         case .bumbo:
-            return "successSound"
+            return "bumbo"
         case .tarol:
-            return "successSound"
+            return "tarol"
         case .ganza:
-            return "successSound"
+            return "ganza"
         case .gongue:
-            return "successSound"
+            return "gongue"
         case .trompete:
             return "trompete"
         }
     }
+    
     
 }

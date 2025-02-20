@@ -29,6 +29,7 @@ struct PathGameView: View {
         }
         .ignoresSafeArea()
         .overlay {
+            PathtHudView()
             if showPathIntroduction {
                 PathIntroductionView(showPathIntroduction: $showPathIntroduction)
             }
@@ -36,6 +37,7 @@ struct PathGameView: View {
         .navigationDestination(isPresented: $gameController.pathCompleted) {
             withAnimation {
                 InstrumentsGameView()
+                    .navigationBarBackButtonHidden(true)
             }
         }
         
