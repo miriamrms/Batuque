@@ -18,6 +18,11 @@ struct InstrumentsGameView: View {
     
     @State var showInstrumentsIntroduction: Bool = true
     
+    @State var droppedInstruments: String = ""
+    @State var showInstrumentsName: Bool = false
+    
+    @State private var dropItemWorkItem: DispatchWorkItem?
+    
     var body: some View {
         ZStack(alignment: .leading){
             Color.colors.blue2
@@ -54,7 +59,8 @@ struct InstrumentsGameView: View {
                 .frame(maxWidth: 165, maxHeight: 738)
                 .background(Color.colors.blue2)
                 .cornerRadius(20)
-                .padding(60)
+                .padding(.leading, 60)
+                .padding(.trailing, 28)
                 
                 HStack(spacing: 20){
                     ForEach(instruments, id: \.self){ instrument in
@@ -65,8 +71,20 @@ struct InstrumentsGameView: View {
                                     instrumentsDropped.append(instrument)
                                     print(instrument.rawValue)
                                     soundPlayer.playSound(name: instrument.soundName, type: "mp3")
+                                    droppedInstruments = instrument.rawValue
+                                    showInstrumentsName = true
+                                    dropItemWorkItem?.cancel()
+                                    dropItemWorkItem = DispatchWorkItem {
+                                        withAnimation {
+                                            showInstrumentsName = false
+                                        }
+                                    }
+                                    if let dropItemWorkItem = dropItemWorkItem {
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: dropItemWorkItem)
+                                    }
+                        
                                     if instrumentsDropped.count == 5 {
-                                        DispatchQueue.main.asyncAfter(deadline: .now() + 1){
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 4){
                                             withAnimation {
                                                 nextViewActivated = true
                                             }
@@ -88,6 +106,7 @@ struct InstrumentsGameView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .ignoresSafeArea()
         .overlay{
+            InstrumentsHudView(showInstrumentName: $showInstrumentsName, droppedInstrument: $droppedInstruments)
             if showInstrumentsIntroduction{
                 InstrumentsInstroductionView(showInstrumentsIntroduction: $showInstrumentsIntroduction)
             }

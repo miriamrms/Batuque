@@ -25,6 +25,7 @@ struct InstrumentsInstroductionView: View {
             VStack(){
                 
                 Image("mestre")
+                    .padding(.top, 50)
                 Spacer()
                 ZStack(){
                     RoundedRectangle(cornerRadius: 20)

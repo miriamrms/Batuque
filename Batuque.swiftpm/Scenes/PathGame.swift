@@ -23,8 +23,7 @@ class PathGame: SKScene {
     var previousLocation: CGPoint?
     var path = CGMutablePath()
     var pathNodes: [SKShapeNode] = []
-    var canDraw = false
-    
+ 
     func addNewPath() {
         let pathNode = SKShapeNode()
         pathNode.strokeColor = UIColor(Color.colors.green2)
@@ -54,6 +53,7 @@ class PathGame: SKScene {
             drawInsideArea = true
             pathDone = false
             touchedNodes = []
+            pathNodes.removeAll()
             for child in self.children{
                 
                 if child.name == "sparkTouch"{

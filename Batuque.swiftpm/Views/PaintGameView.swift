@@ -160,7 +160,7 @@ struct PaintGameView: View {
                             ZStack{
                                 Color(.blue3)
                                 HStack(spacing: 16){
-                                    Image(systemName: "arrow.trianglehead.counterclockwise")
+                                    Image(systemName: "arrow.trianglehead.counterclockwise.rotate.90")
                                 }
                             }
                             .frame(width: 100, height:  100)
