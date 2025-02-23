@@ -68,7 +68,6 @@ struct InstrumentsGameView: View {
                             .dropDestination(for: String.self){ items, location in
                                 if items.first == instrument.rawValue{
                                     instrumentsDropped.append(instrument) //if is the right instrument
-                                    print(instrument.rawValue)
                                     soundPlayer.playSound(name: instrument.soundName, type: "mp3")
                                     droppedInstruments = instrument.rawValue
                                     showInstrumentsName = true
