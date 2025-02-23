@@ -26,6 +26,7 @@ struct PaintGameView: View {
                 .padding(28)
             HStack{
                 VStack{
+                    //Canvas to Paint the Bumba Meu Boi
                     Canvas{ context, size in
                         for line in gameController.lines {
                             var path = Path()
@@ -48,7 +49,7 @@ struct PaintGameView: View {
                             })
                     )
                     .mask(
-                        Image("paintMask")
+                        Image("paintMask") //just paint inside this area
                             .resizable()
                             .aspectRatio(contentMode: .fit)
                     )
@@ -65,20 +66,20 @@ struct PaintGameView: View {
                             .stroke(Color(.blue1), lineWidth: 4)
                     }
                     .onChange(of: gameController.lines) { oldValue, newValue in
+                        //call function to create an image with the paint
                         let renderer = ImageRenderer(content: imageRender(lines: gameController.lines))
                         renderer.scale = UIScreen.main.scale
-                        gameController.image = renderer.uiImage
+                        gameController.boiImage = renderer.uiImage
                     }
                     .onAppear(){
                         if gameController.firstPlay{
                             let renderer = ImageRenderer(content: imageRender(lines: gameController.lines))
                             renderer.scale = UIScreen.main.scale
-                            gameController.image = renderer.uiImage
+                            gameController.boiImage = renderer.uiImage
                         }
                         gameController.firstPlay = false
-                        
                     }
-
+                    
                     Spacer()
                     ZStack(){
                         RoundedRectangle(cornerRadius: 20)
@@ -108,15 +109,17 @@ struct PaintGameView: View {
                                 .resizable()
                                 .scaledToFit()
                         }
-
+                        
                     }
                     .frame(maxWidth: 253, maxHeight: 190)
                     .overlay {
                         Rectangle()
                             .stroke(Color(.blue1), lineWidth: 4)
                     }
+                    
                     Spacer()
                     
+                    //Pen view and controller
                     VStack(spacing: 0){
                         ForEach(PenColors.allCases, id: \.self){ color in
                             Button {
@@ -137,8 +140,11 @@ struct PaintGameView: View {
                         Rectangle()
                             .frame(maxWidth: 253, maxHeight: 300)
                     }
+                    
                     Spacer()
+                    
                     HStack(spacing: 48){
+                        //Change Pen Size
                         ForEach(2...4, id: \.self){ size in
                             Button {
                                 gameController.sizeSelected = (Double(size * 10))
@@ -154,6 +160,7 @@ struct PaintGameView: View {
                     Spacer()
                     HStack(spacing: 54){
                         
+                        //clean painting button
                         Button {
                             gameController.lines.removeAll()
                         } label: {
@@ -170,7 +177,7 @@ struct PaintGameView: View {
                                     .stroke(Color(.blue2), lineWidth: 4)
                             }
                         }
-                        
+                        //next minigame
                         Button {
                             soundPlayer.playSound(name: "successSound", type: "mp3")
                             nextViewActivated = true
@@ -188,7 +195,7 @@ struct PaintGameView: View {
                                     .stroke(Color(.green1), lineWidth: 4)
                             }
                         }
-
+                        
                     }
                     .foregroundStyle(Color.white)
                     .font(.system(size: 36, weight: .semibold, design: .rounded))
@@ -214,6 +221,7 @@ struct PaintGameView: View {
     }
 }
 
+//function to render a view and the path into an image to use in the next view
 func imageRender(lines: [Line]) -> some View {
     Canvas{ context, size in
         for line in lines {
@@ -237,6 +245,7 @@ func imageRender(lines: [Line]) -> some View {
     )
 }
 
+//reference paint view
 extension PaintGameView{
     private var referenceImage: some View{
         ZStack{

@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+//used on PaintGameView
 enum PenColors: String, CaseIterable, Codable{
     case bluePen = "bluePen"
     case redPen = "redPen"

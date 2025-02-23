@@ -26,13 +26,14 @@ struct InstrumentsInstroductionView: View {
                 
                 Image("mestre")
                     .padding(.top, 50)
+                
                 Spacer()
+                
                 ZStack(){
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.colors.blue2, style: StrokeStyle(lineWidth: 4, dash: [6]))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(12)
-                    
                     Text(mestreText[textIndex])
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(Color.black)
@@ -49,7 +50,6 @@ struct InstrumentsInstroductionView: View {
                                 textIndex = textIndex + 1
                             }
                         }
-                        
                     } label: {
                         Image("lighterBlueArrow")
                     }
@@ -60,9 +60,6 @@ struct InstrumentsInstroductionView: View {
                 .background(Color.colors.blue5)
                 .cornerRadius(20)
                 .padding(.trailing, 58)
-                
-                
-                
             }
             .padding(.leading, 58)
             .padding(.top, 76)
@@ -70,7 +67,6 @@ struct InstrumentsInstroductionView: View {
         }
         .ignoresSafeArea()
     }
-    
 }
 
 #Preview {

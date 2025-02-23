@@ -20,7 +20,7 @@ struct InstrumentsHudView: View {
                     .stroke(Color(.blue4), style: StrokeStyle(lineWidth: 4, dash: [6]))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(12)
-                
+
                 if showInstrumentName{
                     Text("This is a \(droppedInstrument).")
                         .foregroundStyle(Color.white)

@@ -21,7 +21,6 @@ struct PathGameView: View {
         return scene
     }
     
-    
     var body: some View {
         VStack{
             SpriteView(scene: gameScene)
@@ -40,7 +39,6 @@ struct PathGameView: View {
                     .navigationBarBackButtonHidden(true)
             }
         }
-        
     }
 }
 

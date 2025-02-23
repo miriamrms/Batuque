@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+//used on InstrumentsGameView
 enum Instruments: String, CaseIterable, Codable{
     
     case bumbo = "Bass Drum (Bumbo)"
@@ -90,6 +91,4 @@ enum Instruments: String, CaseIterable, Codable{
             return "trompete"
         }
     }
-    
-    
 }

@@ -23,6 +23,7 @@ struct EndView: View {
                 Image("cenario")
                     .resizable()
                     .scaledToFill()
+                //GeometryReader to position the characters
                 GeometryReader { proxy in
                     //Queen and King
                     Image("royalty")
@@ -31,7 +32,7 @@ struct EndView: View {
                         .frame(maxWidth: proxy.size.width * 0.10)
                         .position(x: proxy.size.width * 0.37, y: (proxy.size.height * 0.3))
                     //BoiBumbá
-                    if let image = gameController.image {
+                    if let image = gameController.boiImage {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFit()
@@ -86,7 +87,6 @@ struct EndView: View {
                         .scaledToFit()
                         .frame(maxWidth: proxy.size.width * 0.12)
                         .position(x: proxy.size.width * 0.12, y: (proxy.size.height * 0.8))
-                    
                 }
             }
             .cornerRadius(20)
@@ -137,7 +137,6 @@ struct EndView: View {
                 
             }
             .padding(56)
-            
         }
         .ignoresSafeArea()
         .navigationDestination(isPresented: $showHomeView) {

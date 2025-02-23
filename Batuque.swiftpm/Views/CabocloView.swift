@@ -29,6 +29,7 @@ struct CabocloView: View {
                 .scaledToFill()
                 .padding(28)
             
+            //Dialogue view and logic
             ZStack(){
                 RoundedRectangle(cornerRadius: 20)
                     .stroke(Color.colors.blue4, style: StrokeStyle(lineWidth: 4, dash: [6]))
@@ -64,6 +65,7 @@ struct CabocloView: View {
             .padding(57)
             
         }
+        .ignoresSafeArea()
     }
     
     

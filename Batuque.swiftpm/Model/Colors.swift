@@ -12,6 +12,7 @@ extension Color {
     static let colors = MyColors()
 }
 
+//File to add colors
 struct MyColors{
     
     let blue1 = Color("blue1")

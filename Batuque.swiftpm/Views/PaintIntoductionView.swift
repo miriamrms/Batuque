@@ -33,6 +33,7 @@ struct PaintIntoductionView: View {
                             .stroke(Color.colors.blue1, lineWidth: 4)
                     }
                 Spacer()
+                //Dialogue view and logic
                 ZStack(){
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.colors.blue2, style: StrokeStyle(lineWidth: 4, dash: [6]))
@@ -66,8 +67,6 @@ struct PaintIntoductionView: View {
                 .background(Color.colors.blue5)
                 .cornerRadius(20)
                 .padding(.trailing, 58)
-                
-                
                 
             }
             .padding(.leading, 58)
