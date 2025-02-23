@@ -66,7 +66,7 @@ struct PaintGameView: View {
                             .stroke(Color(.blue1), lineWidth: 4)
                     }
                     .onChange(of: gameController.lines) { oldValue, newValue in
-                        //call function to create an image with the paint
+                        //function to render a view and the path into an image to use in the next view
                         let renderer = ImageRenderer(content: imageRender(lines: gameController.lines))
                         renderer.scale = UIScreen.main.scale
                         gameController.boiImage = renderer.uiImage
@@ -221,7 +221,7 @@ struct PaintGameView: View {
     }
 }
 
-//function to render a view and the path into an image to use in the next view
+//return the BoiBumba Painted Image
 func imageRender(lines: [Line]) -> some View {
     Canvas{ context, size in
         for line in lines {
