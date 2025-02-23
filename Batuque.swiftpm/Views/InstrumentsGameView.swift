@@ -84,7 +84,7 @@ struct InstrumentsGameView: View {
                                     }
                         
                                     if instrumentsDropped.count == 5 {
-                                        DispatchQueue.main.asyncAfter(deadline: .now() + 4){
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 3){
                                             withAnimation {
                                                 nextViewActivated = true
                                             }

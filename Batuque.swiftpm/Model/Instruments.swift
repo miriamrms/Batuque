@@ -10,10 +10,10 @@ import SwiftUI
 
 enum Instruments: String, CaseIterable, Codable{
     
-    case bumbo = "Bumbo"
-    case tarol = "Tarol"
-    case ganza = "Ganzá"
-    case gongue = "Gonguê"
+    case bumbo = "Bass Drum (Bumbo)"
+    case tarol = "Snare Drum (Tarol)"
+    case ganza = "\"Ganzá\""
+    case gongue = "\"Gonguê\""
     case trompete = "Trumpet (Trompete)"
     
     var instrumentsImage: String{
