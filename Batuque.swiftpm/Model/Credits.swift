@@ -21,12 +21,11 @@ enum Credits: String, CaseIterable, Codable{
                 The sound of the trumpet is from Freesound:
                 Trumpet1.wav by Harbour11 -- https://freesound.org/s/194625/ -- License: Attribution 4.0
                 
-                The success and error sounds are from Pixabay:
-                successSound: level-up-2-199574.mp3
-                pixabay.com/sound-effects/level-up-2-199574
-                error: Error.mp3
-                pixabay.com/sound-effects/error-126627/
-                Sound Effect by freesound_community from Pixabay
+                The success and error sounds are from Pixabay: 
+                successSound: level-up-2-199574.mp3 pixabay.com/sound-effects/level-up-2-199574 
+                Sound Effect by Universfield from Pixabay
+                error: Error.mp3 pixabay.com/sound-effects/error-126627/ 
+                Sound Effect by Shagor Miah from Pixabay
                 
                 The condado sound (the end music) is an excerpt from Musica Dois of the album Condado, Brazil | Feb 2016 by "Maracatu de Baque Solto Estrela De Ouro."
                 Recorded live on February 24th, 2016 by Tyler Wood in Condado, Brazil. Mixed and mastered by Tyler Wood at Sauce Farm Studio, Catskill, NY. Produced by Hatim Belyamani.
