@@ -26,7 +26,7 @@
 
 ### Game Gallery
 
-[Assista ao vídeo aqui](https://drive.google.com/file/d/1tFdhkdim2OgUQdIMeG8RN8oPAPAF6JOH/preview)
+[Watch the video here](https://drive.google.com/file/d/1tFdhkdim2OgUQdIMeG8RN8oPAPAF6JOH/preview)
 <table>
   <tr>
     <td align="center"><img width="600" alt="image" src="https://github.com/miriamrms/Batuque/blob/main/GameGallery/Screenshot1.png"></td>
