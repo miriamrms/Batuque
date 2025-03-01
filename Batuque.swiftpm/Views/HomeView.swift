@@ -23,7 +23,7 @@ struct HomeView: View {
                     CabocloView()
                         .ignoresSafeArea(.all)
                         .navigationBarBackButtonHidden(true)
-                        
+                    
                 } label: {
                     ZStack{
                         Color.colors.green2
@@ -50,9 +50,8 @@ struct HomeView: View {
                     ZStack{
                         Color.colors.creditsButton
                         Text("Credits")
-                        .foregroundStyle(Color.white)
-                        .font(.system(size: 36, weight: .semibold, design: .rounded))
-                        
+                            .foregroundStyle(Color.white)
+                            .font(.system(size: 36, weight: .semibold, design: .rounded))
                     }
                     .frame(width: 296, height:  100)
                     .clipShape(.rect(cornerRadius: 10))
@@ -60,13 +59,10 @@ struct HomeView: View {
                         RoundedRectangle(cornerRadius: 10)
                             .stroke(.white, lineWidth: 6)
                     }
-                    
                 }
-                
             }
             .padding(.trailing, 85)
         }
-        
     }
 }
 

@@ -26,9 +26,8 @@ struct PathIntroductionView: View {
                 .opacity(0.9)
                 .ignoresSafeArea()
             VStack(){
-                
                 HStack(alignment: .bottom ,spacing: 0){
-                    if let image = gameController.image {
+                    if let image = gameController.boiImage {
                         Image(uiImage: image)
                             .resizable()
                             .scaledToFit()
@@ -37,13 +36,14 @@ struct PathIntroductionView: View {
                     
                     Image("portaEstandarde")
                 }
+        
                 Spacer()
+                
                 ZStack(){
                     RoundedRectangle(cornerRadius: 20)
                         .stroke(Color.colors.blue2, style: StrokeStyle(lineWidth: 4, dash: [6]))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(12)
-                    
                     Text(estandardeText[textIndex])
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(Color.black)
@@ -71,9 +71,6 @@ struct PathIntroductionView: View {
                 .background(Color.colors.blue5)
                 .cornerRadius(20)
                 .padding(.trailing, 58)
-                
-                
-                
             }
             .padding(.leading, 58)
             .padding(.top, 76)

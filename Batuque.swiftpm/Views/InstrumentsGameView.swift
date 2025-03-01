@@ -30,7 +30,6 @@ struct InstrumentsGameView: View {
             RoundedRectangle(cornerRadius: 20)
                 .fill(Color.colors.blue5)
                 .padding(28)
-            
             HStack{
                 ZStack(){
                     RoundedRectangle(cornerRadius: 20)
@@ -38,6 +37,7 @@ struct InstrumentsGameView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .padding(12)
                     VStack(spacing: 32){
+                        //Instruments to Drag
                         ForEach(Instruments.allCases, id: \.self){ instrument in
                             if !instrumentsDropped.contains(instrument){
                                 VStack{
@@ -51,10 +51,8 @@ struct InstrumentsGameView: View {
                                 .frame(maxWidth: 100, maxHeight: 100)
                                 .cornerRadius(20)
                             }
-                            
                         }
                     }
-                    
                 }
                 .frame(maxWidth: 165, maxHeight: 738)
                 .background(Color.colors.blue2)
@@ -63,13 +61,13 @@ struct InstrumentsGameView: View {
                 .padding(.trailing, 28)
                 
                 HStack(spacing: 20){
+                    //Instruments to Drop
                     ForEach(instruments, id: \.self){ instrument in
-                        Image(instrumentsDropped.contains(instrument) ? instrument.droppedImage : instrument.imagePlaceholder)
+                        Image(instrumentsDropped.contains(instrument) ? instrument.droppedImage : instrument.imagePlaceholder) // If the instrument is contained in the array, change the image to the one with the colored instrument.
                             .offset(y: instrument.instrumentOffset)
                             .dropDestination(for: String.self){ items, location in
                                 if items.first == instrument.rawValue{
-                                    instrumentsDropped.append(instrument)
-                                    print(instrument.rawValue)
+                                    instrumentsDropped.append(instrument) //if is the right instrument
                                     soundPlayer.playSound(name: instrument.soundName, type: "mp3")
                                     droppedInstruments = instrument.rawValue
                                     showInstrumentsName = true
@@ -82,9 +80,9 @@ struct InstrumentsGameView: View {
                                     if let dropItemWorkItem = dropItemWorkItem {
                                         DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: dropItemWorkItem)
                                     }
-                        
+                                    
                                     if instrumentsDropped.count == 5 {
-                                        DispatchQueue.main.asyncAfter(deadline: .now() + 4){
+                                        DispatchQueue.main.asyncAfter(deadline: .now() + 3){
                                             withAnimation {
                                                 nextViewActivated = true
                                             }
@@ -93,11 +91,10 @@ struct InstrumentsGameView: View {
                                     return true
                                 }
                                 else{
-                                    soundPlayer.playSound(name: "error", type: "mp3")
+                                    soundPlayer.playSound(name: "error", type: "mp3") // if is the wrong instrument
                                     return false
                                 }
                             }
-                        
                     }
                 }
                 

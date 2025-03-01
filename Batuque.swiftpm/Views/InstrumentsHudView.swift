@@ -20,7 +20,7 @@ struct InstrumentsHudView: View {
                     .stroke(Color(.blue4), style: StrokeStyle(lineWidth: 4, dash: [6]))
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(12)
-                
+
                 if showInstrumentName{
                     Text("This is a \(droppedInstrument).")
                         .foregroundStyle(Color.white)
@@ -28,7 +28,7 @@ struct InstrumentsHudView: View {
                         .padding(24)
                 }
                 else{
-                    Text("Drag the instruments and drop them in the correct places.")
+                    Text("Hold and drag the instruments, then drop them in the correct places.")
                         .foregroundStyle(Color.white)
                         .font(.system(size: 24, weight: .regular, design: .rounded))
                         .padding(24)

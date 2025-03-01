@@ -23,4 +23,11 @@ class SoundPlayer {
             }
         }
     }
+    
+    @MainActor
+    func stopSound() {
+        player.stop()
+        player.currentTime = 0
+        
+    }
 }
